@@ -11,7 +11,7 @@
 @base <https://test.org/eo/p3#> .
 
 <https://test.org/eo/p3#> rdf:type owl:Ontology ;
-                           owl:imports <file:///C:/Users/crist/Documents/GitHub/World-s-Ontology-Ecosystem/exercises/day-2/Cristian-Keroles/bfo-core%2B.ttl> ;
+                           owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
                            rdfs:label "Aircraft Approach Speed Example Ontology" .
 
 #################################################################
@@ -123,7 +123,7 @@ eo:AverageMaximumKnot_139 rdf:type owl:NamedIndividual ,
                                    eo:Average_Maximum_Knot ;
                           eo:is_about eo:A321-111 ;
                           eo:uses_measurement_unit eo:Knot_1 ;
-                          eo:has_measurement_value 139 ;
+                          eo:has_measurement_value "139"^^xsd:decimal ;
                           rdfs:label "AverageMaximumKnot_139" ;
                           skos:definition "The average maximum approach speed obtained by this instance of the A321-111 across 5 approaches, 139 knots." .
 
@@ -131,7 +131,8 @@ eo:AverageMaximumKnot_139 rdf:type owl:NamedIndividual ,
 ###  https://test.org/eo/p3#Knot_1
 eo:Knot_1 rdf:type owl:NamedIndividual ,
                    eo:Knot ;
-          rdfs:label "knot" .
+          rdfs:label "knot" ;
+          skos:definition "The knot speed unit used for both approach-speed values in Case 2." .
 
 
 ###  https://test.org/eo/p3#MaxSpeed_142
@@ -139,7 +140,7 @@ eo:MaxSpeed_142 rdf:type owl:NamedIndividual ,
                          eo:MaxSpeed ;
                 eo:is_about eo:A321-111 ;
                 eo:uses_measurement_unit eo:Knot_1 ;
-                eo:has_measurement_value 142 ;
+                eo:has_measurement_value "142"^^xsd:decimal ;
                 rdfs:label "MaxSpeed_142" ;
                 skos:definition "The designed maximum approach speed of the A321-111, 142 knots." .
 

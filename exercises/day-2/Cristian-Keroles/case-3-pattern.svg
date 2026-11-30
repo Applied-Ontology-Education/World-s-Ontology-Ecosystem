@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="790" viewBox="0 0 1050 790" role="img" aria-labelledby="title">
+<title id="title">Case 3 SOC occupation entry design pattern</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#526478"/></marker></defs>
+<rect width="1050" height="790" fill="#fff"/>
+<text x="32" y="36" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172b40">Aerospace entries in the Standard Occupational Classification</text>
+<rect x="32" y="54" width="16" height="16" rx="7" fill="#dceaff" stroke="#526478"/>
+<text x="55" y="67" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Class</text>
+<rect x="125" y="54" width="16" height="16" rx="7" fill="#ddf2e6" stroke="#526478"/>
+<text x="148" y="67" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Named individual</text>
+<rect x="298" y="54" width="16" height="16" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="321" y="67" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">String literal</text>
+<rect x="40" y="103" width="228" height="39" rx="7" fill="#dceaff" stroke="#526478"/>
+<text x="54" y="128" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b40">SOC occupation entry</text>
+<line x1="268" y1="122" x2="630" y2="122" stroke="#526478" marker-end="url(#arrow)"/>
+<text x="411" y="111" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">subclass of</text>
+<rect x="632" y="103" width="345" height="39" rx="7" fill="#dceaff" stroke="#526478"/>
+<text x="647" y="128" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b40">BFO generically dependent continuant</text>
+<text x="32" y="170" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#172b40">Each entry below is an instance of SOC occupation entry.</text>
+<rect x="32" y="197" width="225" height="70" rx="7" fill="#ddf2e6" stroke="#526478"/>
+<text x="46" y="224" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b40">SOC entry 17-2010</text>
+<text x="46" y="247" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Worksheet 2, row 188</text>
+<line x1="257" y1="232" x2="400" y2="209" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="197" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="214" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC code: 17-2010</text>
+<line x1="257" y1="232" x2="400" y2="238" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="226" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="243" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC title: Aerospace Engineers</text>
+<line x1="257" y1="232" x2="400" y2="267" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="255" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="272" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC level: Broad</text>
+<text x="403" y="301" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Definition cell is blank in the workbook.</text>
+<rect x="32" y="322" width="225" height="70" rx="7" fill="#ddf2e6" stroke="#526478"/>
+<text x="46" y="349" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b40">SOC entry 17-2011</text>
+<text x="46" y="372" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Worksheet 2, row 189</text>
+<line x1="257" y1="357" x2="400" y2="334" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="322" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="339" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC code: 17-2011</text>
+<line x1="257" y1="357" x2="400" y2="363" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="351" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="368" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC title: Aerospace Engineers</text>
+<line x1="257" y1="357" x2="400" y2="392" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="380" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="397" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC level: Detailed</text>
+<line x1="257" y1="357" x2="400" y2="421" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="409" width="610" height="80" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="426" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC definition text: Perform engineering duties in designing, constructing, and testing aircraft,</text>
+<text x="413" y="444" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">missiles, and spacecraft. May conduct basic and applied research to evaluate</text>
+<text x="413" y="462" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">adaptability of materials and equipment to aircraft design and manufacture. May</text>
+<text x="413" y="480" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">recommend improvements in testing equipment and techniques.</text>
+<rect x="32" y="538" width="225" height="70" rx="7" fill="#ddf2e6" stroke="#526478"/>
+<text x="46" y="565" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172b40">SOC entry 17-3021</text>
+<text x="46" y="588" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">Worksheet 2, row 229</text>
+<line x1="257" y1="573" x2="400" y2="550" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="538" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="555" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC code: 17-3021</text>
+<line x1="257" y1="573" x2="400" y2="579" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="567" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="584" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC title: Aerospace Engineering and Operations Technologists and Technicians</text>
+<line x1="257" y1="573" x2="400" y2="608" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="596" width="610" height="26" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="613" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC level: Detailed</text>
+<line x1="257" y1="573" x2="400" y2="637" stroke="#526478" marker-end="url(#arrow)"/>
+<rect x="402" y="625" width="610" height="80" rx="7" fill="#fff3d6" stroke="#526478"/>
+<text x="413" y="642" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">SOC definition text: Operate, install, adjust, and maintain integrated computer/communications systems,</text>
+<text x="413" y="660" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">consoles, simulators, and other data acquisition, test, and measurement instruments</text>
+<text x="413" y="678" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">and equipment, which are used to launch, track, position, and evaluate air and space</text>
+<text x="413" y="696" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#172b40">vehicles. May record and interpret test data.</text>
+</svg>

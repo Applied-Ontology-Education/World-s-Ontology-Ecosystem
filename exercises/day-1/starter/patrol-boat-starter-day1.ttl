@@ -160,12 +160,8 @@ ex:SpeedMeasurementDatum rdf:type owl:Class ;
 
 ###  https://example.org/worlds-ontology-ecosystem/day1#patrol_boat_01
 :patrol_boat_01 rdf:type owl:NamedIndividual ,
-                         ex:PatrolBoat ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty bfo:BFO_0000056 ;
-                           owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-                           owl:onClass ex:ActOfMotion
-                         ] .
+                         ex:PatrolBoat ;
+                bfo:BFO_0000056 :motion_01 .
 
 
 ###  https://example.org/worlds-ontology-ecosystem/day1#speed_measurement_01
