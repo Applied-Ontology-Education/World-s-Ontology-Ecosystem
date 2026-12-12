@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-  <uri name="http://purl.obolibrary.org/obo/bfo.owl" uri="bfo-core%2B.ttl"/>
+  <uri name="http://purl.obolibrary.org/obo/bfo.owl" uri="../bfo-core%2B.ttl"/>
 </catalog>

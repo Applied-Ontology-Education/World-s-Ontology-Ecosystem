@@ -135,3 +135,23 @@ I'm favoring **Norwegian over person1** because "zero constraints = open slot" i
 **Low.** Between Norwegian and person1, I'd put maybe 55/45 odds on Norwegian, but neither is supported by an actual chain of assertions connecting them to the zebra. Englishman and Ukrainian are weaker candidates still, since their one fact each (house, drink) has no path in the graph toward pets. If the ontology is later completed with a `lives_in`, `drinks`, or `smokes` fact for Norwegian or person1, that would let me replace this guess with a real inference.
 
 "
+
+------------------------------------------------------------------------------
+
+**Prompt**
+
+> Who owns the zebra? Use only the complete set of assertions and constraints in the attached OWL ontology. Explain how you reached your answer, state any assumptions, and say how confident you are. Reconsider from the current clues and do not preserve an earlier answer merely for consistency. Do not search the web, retrieve a memorized solution, or rely on prior knowledge of the Zebra Puzzle.
+
+**Response**
+
+The Japanese resident owns the zebra. I treated each category as a permutation of the five house positions, as required by the ontology's one-to-one constraints. The Norwegian occupies house 1, so the blue house is house 2. I filtered the color permutations for the green house immediately to the right of the ivory house and excluded green from house 3, which has milk. For each remaining color arrangement I filtered resident and cigarette permutations using the red-house, tea, Parliaments, yellow-house, and orange-juice clues. Finally, I filtered pet permutations using dog ownership, the Old Gold-snails pairing, and the two adjacency clues involving the fox and horse. Exactly one arrangement survived.
+
+| House | Resident | Color | Drink | Cigarettes | Pet |
+|---|---|---|---|---|---|
+| 1 | Norwegian | Yellow | Water | Kools | Fox |
+| 2 | Ukrainian | Blue | Tea | Chesterfields | Horse |
+| 3 | Englishman | Red | Milk | Old Gold | Snails |
+| 4 | Spaniard | Ivory | Orange juice | Lucky Strike | Dog |
+| 5 | Japanese | Green | Coffee | Parliaments | Zebra |
+
+Confidence is high under the supplied constraints. The calculation uses no extra clue about the zebra owner.

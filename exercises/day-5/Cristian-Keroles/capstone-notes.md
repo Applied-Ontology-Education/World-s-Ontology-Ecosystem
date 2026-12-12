@@ -16,7 +16,7 @@ The model uses ten classes and seven local object properties. Separate links pre
 
 1. **Inspection** - A process that examines equipment to assess its condition.
 2. **Inspection procedure** - An information artifact that prescribes how or when equipment inspections are to be carried out.
-3. **Vibration measurement datum** - A measurement datum that records a measured vibration velocity as a numeric value in a specified unit.
+3. **Vibration measurement datum** - A generically dependent continuant that records a measured vibration velocity as a numeric value in a specified unit.
 
 ## AI comparison
 

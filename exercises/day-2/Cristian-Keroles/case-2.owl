@@ -33,13 +33,13 @@ skos:example rdf:type owl:AnnotationProperty .
 ###  https://test.org/eo/p3#is_about
 eo:is_about rdf:type owl:ObjectProperty ;
             rdfs:label "is about" ;
-            skos:definition "A relation indicating what an Information Content Entity is about or concerns." .
+            skos:definition "A relation that holds between a generically dependent continuant and an entity when the continuant represents or conveys information concerning that entity." .
 
 
 ###  https://test.org/eo/p3#uses_measurement_unit
 eo:uses_measurement_unit rdf:type owl:ObjectProperty ;
                          rdfs:label "uses measurement unit" ;
-                         skos:definition "A relation between an Information Content Entity and the Measurement Unit that describes the magnitude of the physical quantity it represents." .
+                         skos:definition "A relation that holds between a generically dependent continuant and a measurement unit when the numeric value recorded in that continuant is expressed in that unit." .
 
 
 #################################################################
@@ -51,7 +51,7 @@ eo:has_measurement_value rdf:type owl:DatatypeProperty ;
                          rdfs:subPropertyOf owl:topDataProperty ;
                          rdfs:range xsd:decimal ;
                          rdfs:label "has measurement value" ;
-                         skos:definition "The numeric value associated with a measurement or design datum." .
+                         skos:definition "A relation that holds between a generically dependent continuant and a decimal literal when that literal records the numeric magnitude represented by the continuant." .
 
 
 #################################################################
@@ -83,7 +83,7 @@ eo:Average_Maximum_Knot rdf:type owl:Class ;
 eo:Knot rdf:type owl:Class ;
         rdfs:subClassOf eo:Measurement_Unit ;
         rdfs:label "Knot" ;
-        skos:definition "A unit of speed equal to one nautical mile per hour." .
+        skos:definition "A Measurement Unit that expresses speed as one nautical mile per hour." .
 
 
 ###  https://test.org/eo/p3#MaxSpeed
@@ -104,7 +104,7 @@ eo:Measurement rdf:type owl:Class ;
 eo:Measurement_Unit rdf:type owl:Class ;
                     rdfs:subClassOf obo:BFO_0000031 ;
                     rdfs:label "Measurement Unit" ;
-                    skos:definition "A standard unit used for measurement." .
+                    skos:definition "A generically dependent continuant that serves as a standardized reference scale for expressing the magnitude of a physical quantity." .
 
 
 #################################################################

@@ -1,10 +1,10 @@
-@prefix : <http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115/> .
+@prefix : <http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@base <http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115/> .
+@base <http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#> .
 
 <http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115> rdf:type owl:Ontology .
 
@@ -12,35 +12,96 @@
 #    Object Properties
 #################################################################
 
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#color_of
+:color_of rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          owl:inverseOf :has_color ;
+          rdf:type owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :color ;
+          rdfs:range :house .
+
+
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#drinks
 :drinks rdf:type owl:ObjectProperty ;
         rdfs:subPropertyOf owl:topObjectProperty ;
+        owl:inverseOf :drunk_by ;
         rdfs:domain :person ;
-        rdfs:range :drink .
+        rdfs:range :drink ;
+        owl:propertyChainAxiom ( :lives_in
+                                 :has_drink
+                               ) .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#drunk_by
+:drunk_by rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain :drink ;
+          rdfs:range :person .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_cigarettes
+:has_cigarettes rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf owl:topObjectProperty ;
+                owl:inverseOf :smoked_in ;
+                rdf:type owl:FunctionalProperty ,
+                         owl:InverseFunctionalProperty ;
+                rdfs:domain :house ;
+                rdfs:range :cigarettes .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_color
 :has_color rdf:type owl:ObjectProperty ;
            rdfs:subPropertyOf owl:topObjectProperty ;
+           rdf:type owl:FunctionalProperty ,
+                    owl:InverseFunctionalProperty ;
            rdfs:domain :house ;
            rdfs:range :color .
 
 
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_nationality
-:has_nationality rdf:type owl:ObjectProperty ;
-                 rdfs:subPropertyOf owl:topObjectProperty .
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_drink
+:has_drink rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf owl:topObjectProperty ;
+           owl:inverseOf :is_drunk_in ;
+           rdf:type owl:FunctionalProperty ,
+                    owl:InverseFunctionalProperty ;
+           rdfs:domain :house ;
+           rdfs:range :drink .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_pet
+:has_pet rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf owl:topObjectProperty ;
+         owl:inverseOf :is_kept_in ;
+         rdf:type owl:FunctionalProperty ,
+                  owl:InverseFunctionalProperty ;
+         rdfs:domain :house ;
+         rdfs:range :pets .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#has_resident
+:has_resident rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty ;
+              rdf:type owl:FunctionalProperty ,
+                       owl:InverseFunctionalProperty ;
+              rdfs:domain :house ;
+              rdfs:range :person .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#is_drunk_in
 :is_drunk_in rdf:type owl:ObjectProperty ;
              rdfs:subPropertyOf owl:topObjectProperty ;
-             rdfs:domain :house ;
-             rdfs:range :drink .
+             rdf:type owl:FunctionalProperty ,
+                      owl:InverseFunctionalProperty ;
+             rdfs:domain :drink ;
+             rdfs:range :house .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#is_kept_in
 :is_kept_in rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf owl:topObjectProperty ;
+            rdf:type owl:FunctionalProperty ,
+                     owl:InverseFunctionalProperty ;
             rdfs:domain :pets ;
             rdfs:range :house .
 
@@ -48,6 +109,9 @@
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#lives_in
 :lives_in rdf:type owl:ObjectProperty ;
           rdfs:subPropertyOf owl:topObjectProperty ;
+          owl:inverseOf :has_resident ;
+          rdf:type owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
           rdfs:domain :person ;
           rdfs:range :house .
 
@@ -55,21 +119,42 @@
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#next_to
 :next_to rdf:type owl:ObjectProperty ;
          rdfs:subPropertyOf owl:topObjectProperty ;
-         rdf:type owl:SymmetricProperty ;
+         rdf:type owl:SymmetricProperty ,
+                  owl:IrreflexiveProperty ;
          rdfs:domain :house ;
          rdfs:range :house .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#owned_by
+:owned_by rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain :pets ;
+          rdfs:range :person .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#owns
 :owns rdf:type owl:ObjectProperty ;
       rdfs:subPropertyOf owl:topObjectProperty ;
+      owl:inverseOf :owned_by ;
       rdfs:domain :person ;
-      rdfs:range :pets .
+      rdfs:range :pets ;
+      owl:propertyChainAxiom ( :lives_in
+                               :has_pet
+                             ) .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#smoked_by
+:smoked_by rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf owl:topObjectProperty ;
+           rdfs:domain :cigarettes ;
+           rdfs:range :person .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#smoked_in
 :smoked_in rdf:type owl:ObjectProperty ;
            rdfs:subPropertyOf owl:topObjectProperty ;
+           rdf:type owl:FunctionalProperty ,
+                    owl:InverseFunctionalProperty ;
            rdfs:domain :cigarettes ;
            rdfs:range :house .
 
@@ -77,21 +162,23 @@
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#smokes
 :smokes rdf:type owl:ObjectProperty ;
         rdfs:subPropertyOf owl:topObjectProperty ;
+        owl:inverseOf :smoked_by ;
         rdfs:domain :person ;
-        rdfs:range :cigarettes .
+        rdfs:range :cigarettes ;
+        owl:propertyChainAxiom ( :lives_in
+                                 :has_cigarettes
+                               ) .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#to_the_right_of
 :to_the_right_of rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf owl:topObjectProperty ;
-                 rdf:type owl:FunctionalProperty ;
+                 rdf:type owl:FunctionalProperty ,
+                          owl:InverseFunctionalProperty ,
+                          owl:AsymmetricProperty ,
+                          owl:IrreflexiveProperty ;
                  rdfs:domain :house ;
                  rdfs:range :house .
-
-
-###  http://www.w3.org/2002/07/owl#topObjectProperty
-owl:topObjectProperty rdfs:domain :person ;
-                      rdfs:range :nationality .
 
 
 #################################################################
@@ -99,31 +186,125 @@ owl:topObjectProperty rdfs:domain :person ;
 #################################################################
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#cigarettes
-:cigarettes rdf:type owl:Class .
+:cigarettes rdf:type owl:Class ;
+            owl:equivalentClass [ rdf:type owl:Class ;
+                                  owl:oneOf ( :Chesterfields
+                                              :Kools
+                                              :Lucky_Strike
+                                              :Old_Gold
+                                              :Parliaments
+                                            )
+                                ] ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :smoked_in ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onClass :house
+                            ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#color
-:color rdf:type owl:Class .
+:color rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :Blue
+                                         :Green
+                                         :Ivory
+                                         :Red
+                                         :Yellow
+                                       )
+                           ] ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :color_of ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :house
+                       ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#drink
-:drink rdf:type owl:Class .
+:drink rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :Milk
+                                         :Orange_Juice
+                                         :Tea
+                                         :Water
+                                         :coffee
+                                       )
+                           ] ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :is_drunk_in ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :house
+                       ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house
-:house rdf:type owl:Class .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#nationality
-:nationality rdf:type owl:Class .
+:house rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :house1
+                                         :house2
+                                         :house3
+                                         :house4
+                                         :house5
+                                       )
+                           ] ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_cigarettes ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :cigarettes
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_color ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :color
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_drink ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :drink
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_pet ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :pets
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_resident ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :person
+                       ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person
-:person rdf:type owl:Class .
+:person rdf:type owl:Class ;
+        owl:equivalentClass [ rdf:type owl:Class ;
+                              owl:oneOf ( :Japanese
+                                          :Norwegian
+                                          :Spaniard
+                                          :Ukrainian
+                                          :englishman
+                                        )
+                            ] ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :lives_in ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :house
+                        ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#pets
-:pets rdf:type owl:Class .
+:pets rdf:type owl:Class ;
+      owl:equivalentClass [ rdf:type owl:Class ;
+                            owl:oneOf ( :Zebra
+                                        :dog
+                                        :fox
+                                        :horse
+                                        :snails
+                                      )
+                          ] ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :is_kept_in ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass :house
+                      ] .
 
 
 #################################################################
@@ -131,41 +312,123 @@ owl:topObjectProperty rdfs:domain :person ;
 #################################################################
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Blue
-:Blue rdf:type owl:NamedIndividual .
+:Blue rdf:type owl:NamedIndividual ,
+               :color .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Chesterfields
 :Chesterfields rdf:type owl:NamedIndividual ,
-                        :cigarettes .
+                        :cigarettes ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :smoked_in ;
+                          owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                               owl:onProperty :next_to ;
+                                               owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :has_pet ;
+                                                                    owl:hasValue :fox
+                                                                  ]
+                                             ]
+                        ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Green
 :Green rdf:type owl:NamedIndividual ,
-                :color .
+                :color ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :color_of ;
+                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                       owl:onProperty :to_the_right_of ;
+                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :has_color ;
+                                                            owl:hasValue :Ivory
+                                                          ]
+                                     ]
+                ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Ivory
-:Ivory rdf:type owl:NamedIndividual .
+:Ivory rdf:type owl:NamedIndividual ,
+                :color .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Japanese
-:Japanese rdf:type owl:NamedIndividual ;
-          :smokes :Parliments .
+:Japanese rdf:type owl:NamedIndividual ,
+                   :person ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :lives_in ;
+                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                          owl:onProperty :has_cigarettes ;
+                                          owl:hasValue :Parliaments
+                                        ]
+                   ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Kools
 :Kools rdf:type owl:NamedIndividual ,
-                :cigarettes .
+                :cigarettes ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :smoked_in ;
+                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                       owl:onProperty :has_color ;
+                                       owl:hasValue :Yellow
+                                     ]
+                ] ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :smoked_in ;
+                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                       owl:onProperty :next_to ;
+                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :has_pet ;
+                                                            owl:hasValue :horse
+                                                          ]
+                                     ]
+                ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Lucky_Strike
 :Lucky_Strike rdf:type owl:NamedIndividual ,
-                       :cigarettes .
+                       :cigarettes ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :smoked_in ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :has_drink ;
+                                              owl:hasValue :Orange_Juice
+                                            ]
+                       ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Milk
 :Milk rdf:type owl:NamedIndividual ,
-               :drink .
+               :drink ;
+      :is_drunk_in :house3 .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Norwegian
+:Norwegian rdf:type owl:NamedIndividual ,
+                    :person ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :lives_in ;
+                      owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                           owl:onProperty :next_to ;
+                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :has_color ;
+                                                                owl:hasValue :Blue
+                                                              ]
+                                         ]
+                    ] ;
+           :lives_in :house1 .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Old_Gold
+:Old_Gold rdf:type owl:NamedIndividual ,
+                   :cigarettes ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :smoked_in ;
+                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                          owl:onProperty :has_pet ;
+                                          owl:hasValue :snails
+                                        ]
+                   ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Orange_Juice
@@ -173,9 +436,9 @@ owl:topObjectProperty rdfs:domain :person ;
                        :drink .
 
 
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Parliments
-:Parliments rdf:type owl:NamedIndividual ,
-                     :cigarettes .
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Parliaments
+:Parliaments rdf:type owl:NamedIndividual ,
+                      :cigarettes .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Red
@@ -185,7 +448,14 @@ owl:topObjectProperty rdfs:domain :person ;
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Spaniard
 :Spaniard rdf:type owl:NamedIndividual ,
-                   :nationality .
+                   :person ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :lives_in ;
+                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                          owl:onProperty :has_pet ;
+                                          owl:hasValue :dog
+                                        ]
+                   ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Tea
@@ -195,11 +465,24 @@ owl:topObjectProperty rdfs:domain :person ;
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Ukrainian
 :Ukrainian rdf:type owl:NamedIndividual ,
-                    :nationality .
+                    :person ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :lives_in ;
+                      owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                           owl:onProperty :has_drink ;
+                                           owl:hasValue :Tea
+                                         ]
+                    ] .
+
+
+###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Water
+:Water rdf:type owl:NamedIndividual ,
+                :drink .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Yellow
-:Yellow rdf:type owl:NamedIndividual .
+:Yellow rdf:type owl:NamedIndividual ,
+                 :color .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#Zebra
@@ -209,7 +492,14 @@ owl:topObjectProperty rdfs:domain :person ;
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#coffee
 :coffee rdf:type owl:NamedIndividual ,
-                 :drink .
+                 :drink ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :is_drunk_in ;
+                   owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                        owl:onProperty :has_color ;
+                                        owl:hasValue :Green
+                                      ]
+                 ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#dog
@@ -219,7 +509,14 @@ owl:topObjectProperty rdfs:domain :person ;
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#englishman
 :englishman rdf:type owl:NamedIndividual ,
-                     :nationality .
+                     :person ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :lives_in ;
+                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                            owl:onProperty :has_color ;
+                                            owl:hasValue :Red
+                                          ]
+                     ] .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#fox
@@ -234,63 +531,189 @@ owl:topObjectProperty rdfs:domain :person ;
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house1
 :house1 rdf:type owl:NamedIndividual ,
-                 :house ;
-        :has_color :Red .
+                 :house ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :next_to ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house2
+                                                 )
+                                     ]
+                 ] ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :to_the_right_of ;
+                   owl:maxCardinality "0"^^xsd:nonNegativeInteger
+                 ] ;
+        :next_to :house2 .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house2
 :house2 rdf:type owl:NamedIndividual ,
-                 :house ;
-        :has_color :Green .
+                 :house ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :next_to ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house1
+                                                   :house3
+                                                 )
+                                     ]
+                 ] ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :to_the_right_of ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house1
+                                                 )
+                                     ]
+                 ] ;
+        :next_to :house1 ,
+                 :house3 ;
+        :to_the_right_of :house1 .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house3
 :house3 rdf:type owl:NamedIndividual ,
-                 :house .
+                 :house ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :next_to ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house2
+                                                   :house4
+                                                 )
+                                     ]
+                 ] ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :to_the_right_of ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house2
+                                                 )
+                                     ]
+                 ] ;
+        :next_to :house2 ,
+                 :house4 ;
+        :to_the_right_of :house2 .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house4
 :house4 rdf:type owl:NamedIndividual ,
-                 :house .
+                 :house ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :next_to ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house3
+                                                   :house5
+                                                 )
+                                     ]
+                 ] ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :to_the_right_of ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house3
+                                                 )
+                                     ]
+                 ] ;
+        :next_to :house3 ,
+                 :house5 ;
+        :to_the_right_of :house3 .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#house5
 :house5 rdf:type owl:NamedIndividual ,
-                 :house .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person1
-:person1 rdf:type owl:NamedIndividual ,
-                  :person ;
-         :has_nationality :englishman ;
-         :lives_in :house1 .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person2
-:person2 rdf:type owl:NamedIndividual ;
-         :has_nationality :Spaniard ;
-         :owns :dog .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person3
-:person3 rdf:type owl:NamedIndividual ;
-         :drinks :coffee ;
-         :lives_in :house2 .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person4
-:person4 rdf:type owl:NamedIndividual ;
-         :drinks :Tea ;
-         :has_nationality :Ukrainian .
-
-
-###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#person5
-:person5 rdf:type owl:NamedIndividual .
+                 :house ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :next_to ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house4
+                                                 )
+                                     ]
+                 ] ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :to_the_right_of ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :house4
+                                                 )
+                                     ]
+                 ] ;
+        :next_to :house4 ;
+        :to_the_right_of :house4 .
 
 
 ###  http://www.semanticweb.org/crist/ontologies/2026/7/untitled-ontology-115#snails
 :snails rdf:type owl:NamedIndividual ,
                  :pets .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :cigarettes
+                :color
+                :drink
+                :house
+                :person
+                :pets
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Blue
+                        :Green
+                        :Ivory
+                        :Red
+                        :Yellow
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Chesterfields
+                        :Kools
+                        :Lucky_Strike
+                        :Old_Gold
+                        :Parliaments
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Japanese
+                        :Norwegian
+                        :Spaniard
+                        :Ukrainian
+                        :englishman
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Milk
+                        :Orange_Juice
+                        :Tea
+                        :Water
+                        :coffee
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Zebra
+                        :dog
+                        :fox
+                        :horse
+                        :snails
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :house1
+                        :house2
+                        :house3
+                        :house4
+                        :house5
+                      )
+] .
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
