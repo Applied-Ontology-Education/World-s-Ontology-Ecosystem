@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:soc="https://example.org/worlds-ontology-ecosystem/day2/soc#"
+>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#Entry-17-2011">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:label xml:lang="en">17-2011 Aerospace Engineers</rdfs:label>
+    <skos:definition xml:lang="en">The detailed SOC occupation entry 17-2011 for Aerospace Engineers, recorded in row 189 of the definitions worksheet.</skos:definition>
+    <dcterms:source>soc_structure_definitions.xlsx, worksheet 2, row 189</dcterms:source>
+    <soc:socCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17-2011</soc:socCode>
+    <soc:socTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aerospace Engineers</soc:socTitle>
+    <soc:socLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Detailed</soc:socLevel>
+    <soc:socDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perform engineering duties in designing, constructing, and testing aircraft, missiles, and spacecraft. May conduct basic and applied research to evaluate adaptability of materials and equipment to aircraft design and manufacture. May recommend improvements in testing equipment and techniques.</soc:socDefinition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#Entry-17-3021">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:label xml:lang="en">17-3021 Aerospace Engineering and Operations Technologists and Technicians</rdfs:label>
+    <skos:definition xml:lang="en">The detailed SOC occupation entry 17-3021 for Aerospace Engineering and Operations Technologists and Technicians, recorded in row 229 of the definitions worksheet.</skos:definition>
+    <dcterms:source>soc_structure_definitions.xlsx, worksheet 2, row 229</dcterms:source>
+    <soc:socCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17-3021</soc:socCode>
+    <soc:socTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aerospace Engineering and Operations Technologists and Technicians</soc:socTitle>
+    <soc:socLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Detailed</soc:socLevel>
+    <soc:socDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Operate, install, adjust, and maintain integrated computer/communications systems, consoles, simulators, and other data acquisition, test, and measurement instruments and equipment, which are used to launch, track, position, and evaluate air and space vehicles. May record and interpret test data.</soc:socDefinition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#Entry-17-2010">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:label xml:lang="en">17-2010 Aerospace Engineers</rdfs:label>
+    <skos:definition xml:lang="en">The broad SOC occupation entry 17-2010 for Aerospace Engineers, recorded in row 188 of the definitions worksheet.</skos:definition>
+    <dcterms:source>soc_structure_definitions.xlsx, worksheet 2, row 188</dcterms:source>
+    <soc:socCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17-2010</soc:socCode>
+    <soc:socTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aerospace Engineers</soc:socTitle>
+    <soc:socLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Broad</soc:socLevel>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#socLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">SOC level</rdfs:label>
+    <skos:definition xml:lang="en">Relates an SOC occupation entry to its level in the classification hierarchy.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#socDefinition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">SOC definition text</rdfs:label>
+    <skos:definition xml:lang="en">Relates an SOC occupation entry to the definition published for its category in the source.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#socCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">SOC code</rdfs:label>
+    <skos:definition xml:lang="en">Relates an SOC occupation entry to its identifier in that classification.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+    <rdfs:label xml:lang="en">Case 3: Aerospace entries in the 2018 SOC</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#socTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">SOC title</rdfs:label>
+    <skos:definition xml:lang="en">Relates an SOC occupation entry to the title assigned to its category in that classification.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/worlds-ontology-ecosystem/day2/soc#OccupationEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">SOC occupation entry</rdfs:label>
+    <skos:definition xml:lang="en">A generically dependent continuant that identifies and describes a category in the Standard Occupational Classification.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>

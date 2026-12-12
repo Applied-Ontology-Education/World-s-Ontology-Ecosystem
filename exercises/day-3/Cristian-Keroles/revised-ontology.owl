@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:vmo="https://example.org/ontology/vmo-revised#"
+>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Mexico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Mexico</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#modelAssembledInRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">model assembled in region</rdfs:label>
+    <skos:definition xml:lang="en">Relates a model specification to an area containing a facility where vehicles conforming to that specification are assembled.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <owl:propertyChainAxiom rdf:nodeID="N8e37b9d0284e4fc89aa4407bb844c84d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Tennessee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Tennessee</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HyundaiTucsonSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Hyundai Tucson</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CompactSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#HyundaiMotorManufacturingAlabama"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_TeslaModelY_California_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Tesla Model Y per capita adoption, California, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#TeslaModelYSpecification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#California"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">450000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">39000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.538</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#California">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">California</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#RegistrationObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">registration observation</rdfs:label>
+    <skos:definition xml:lang="en">An information artifact that records a vehicle model registration count and its rate per thousand residents for the same area and year.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Canada">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Canada</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Georgia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Georgia</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_TeslaModelY_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Tesla Model Y per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#TeslaModelYSpecification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1500000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.478</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#NissanSmyrnaAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Nissan Smyrna Vehicle Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Tennessee"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#broaderCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">broader category</rdfs:label>
+    <skos:definition xml:lang="en">Relates a narrower vehicle category to a category that includes it.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#FordF150Specification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Ford F-150</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#LightDutyPickupTruckCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#DearbornTruckPlant"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#KansasCityAssemblyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#GeneralMotorsCompany">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">General Motors Company</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#ChevroletSilverado1500Specification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToyotaMotorManufacturingCanada">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Toyota Motor Manufacturing Canada (Woodstock)</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Ontario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_ChevroletSilverado_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Chevrolet Silverado 1500 per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#ChevroletSilverado1500Specification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">11000000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.836</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">vehicle category</rdfs:label>
+    <skos:definition xml:lang="en">A classification concept that groups physical vehicles by a design characteristic such as body configuration or propulsion.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#areaWithin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">area within</rdfs:label>
+    <skos:definition xml:lang="en">Relates a geographic area to an area containing it.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Colorado">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Colorado</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#KiaGeorgiaPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Kia Georgia (West Point)</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Georgia"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_SubaruOutback_Vermont_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Subaru Outback per capita adoption, Vermont, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#SubaruOutbackSpecification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#Vermont"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">40000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">647000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">61.824</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#BMWAG">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Bayerische Motoren Werke AG</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#BMWX5Specification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToyotaMotorManufacturingKentucky">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Toyota Motor Manufacturing Kentucky</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Kentucky"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_HondaCRV_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Honda CR-V per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#HondaCRVSpecification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">6500000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">19.403</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#KiaTellurideSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Kia Telluride</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#KiaGeorgiaPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne95ebc18282d4a02ac57501e047a932f">
+    <rdf:first rdf:resource="https://example.org/ontology/vmo-revised#facilityLocatedIn"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HondaCivicSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Honda Civic</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#SedanCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#HondaIndianaAutoPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_ToyotaRAV4_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Toyota RAV4 per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#ToyotaRAV4Specification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">8000000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23.881</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PickupTruckCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Pickup Truck</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Texas">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Texas</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#residentPopulation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">resident population</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to the number of residents in its reference population.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#JeepWranglerSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Jeep Wrangler</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#ToledoAssemblyComplex"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SubaruOutbackSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Subaru Outback</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#SubaruOfIndianaAutomotive"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#CuautitlanAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Cuautitlan Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Mexico"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Indiana">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Indiana</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#MercedesTuscaloosaPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Mercedes-Benz U.S. International (Tuscaloosa)</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Alabama"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VolkswagenAtlasSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Volkswagen Atlas</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#VolkswagenChattanoogaPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#facilityLocatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">facility located in</rdfs:label>
+    <skos:definition xml:lang="en">Relates a facility to a geographic area in which it is situated.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <owl:propertyChainAxiom rdf:nodeID="Ne24c5aeb73354a04bec0f00206d56fba"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SubaruCorporation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Subaru Corporation</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#SubaruOutbackSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToledoAssemblyComplex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Toledo Assembly Complex</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Ohio"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_ToyotaCamry_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Toyota Camry per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#ToyotaCamrySpecification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">7500000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.388</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Midsize Sport Utility Vehicle</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#SportUtilityVehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#vehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">vehicle category</rdfs:label>
+    <skos:definition xml:lang="en">Relates a model specification to a vehicle category applicable to designs it describes.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#NissanRogueSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Nissan Rogue</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CompactSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#NissanSmyrnaAssemblyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToyotaRAV4Specification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Toyota RAV4</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CompactSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#ToyotaMotorManufacturingKentucky"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#ToyotaMotorManufacturingCanada"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HondaCRVSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Honda CR-V</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CompactSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#HondaEastLibertyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#CompactSportUtilityVehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Compact Sport Utility Vehicle</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#SportUtilityVehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToyotaMotorCorporation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Toyota Motor Corporation</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#ToyotaRAV4Specification"/>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#ToyotaCamrySpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#KansasCityAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Kansas City Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Missouri"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VehicleManufacturer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">vehicle manufacturer</rdfs:label>
+    <skos:definition xml:lang="en">An organization that takes responsibility for producing vehicles.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000027"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Ontario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Ontario</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#Canada"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SubaruOfIndianaAutomotive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Subaru of Indiana Automotive</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Indiana"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VolkswagenAG">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Volkswagen AG</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#VolkswagenAtlasSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#observationYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">observation year</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to the calendar year used for both counts.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#LightDutyPickupTruckCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Light-Duty Pickup Truck</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#PickupTruckCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VehicleModelSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">vehicle model specification</rdfs:label>
+    <skos:definition xml:lang="en">An information artifact that specifies the design of a named vehicle model.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Kentucky">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Kentucky</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Vermont">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Vermont</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+    <rdfs:comment>Teaching dataset adapted from the generated ontology. Manufacturer, model, and facility links are unverified examples. Registration observations are synthetic.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#TeslaGigafactoryTexas">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Tesla Gigafactory Texas</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Texas"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">United States of America</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#AutomobileCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Automobile</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#MotorVehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SportUtilityVehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Sport Utility Vehicle</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#MotorVehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#TeslaFremontFactory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Tesla Fremont Factory</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#California"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HyundaiMotorManufacturingAlabama">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Hyundai Motor Manufacturing Alabama</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Alabama"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#producesModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">produces model</rdfs:label>
+    <skos:definition xml:lang="en">Relates a manufacturer to the specification of a model it puts into production.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ChevroletSilverado1500Specification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Chevrolet Silverado 1500</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#LightDutyPickupTruckCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#FortWayneAssemblyPlant"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#SilaoAssemblyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#MotorVehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Motor Vehicle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_FordF150_Texas_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Ford F-150 per capita adoption, Texas, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#FordF150Specification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#Texas"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2400000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">30500000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">78.689</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#registrationCount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">registration count</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to its number of registered vehicles.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Alabama">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Alabama</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#TeslaModelYSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Tesla Model Y</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#TeslaFremontFactory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#TeslaGigafactoryTexas"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#ToyotaCamrySpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Toyota Camry</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#SedanCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#ToyotaMotorManufacturingKentucky"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Michigan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Michigan</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#PerCapita_FordF150_US_2024">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:label xml:lang="en">Ford F-150 per capita adoption, United States, 2024</rdfs:label>
+    <vmo:isAboutModel rdf:resource="https://example.org/ontology/vmo-revised#FordF150Specification"/>
+    <vmo:pertainsToRegion rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+    <vmo:registrationCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">16000000</vmo:registrationCount>
+    <vmo:residentPopulation rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">335000000</vmo:residentPopulation>
+    <vmo:observationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</vmo:observationYear>
+    <vmo:vehiclesPerThousandResidents rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47.761</vmo:vehiclesPerThousandResidents>
+    <vmo:isIllustrative rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vmo:isIllustrative>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#TeslaInc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Tesla, Inc.</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#TeslaModelYSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#GeographicArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">geographic area</rdfs:label>
+    <skos:definition xml:lang="en">A geographic site corresponding to a named jurisdiction.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000029"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#NissanMotorCompany">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Nissan Motor Company</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#NissanRogueSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8e37b9d0284e4fc89aa4407bb844c84d">
+    <rdf:first rdf:resource="https://example.org/ontology/vmo-revised#modelAssembledAt"/>
+    <rdf:rest rdf:nodeID="Ne95ebc18282d4a02ac57501e047a932f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#StellantisNV">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Stellantis N.V.</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#Ram1500Specification"/>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#JeepWranglerSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Guanajuato">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Guanajuato</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#Mexico"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#BMWSpartanburgPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">BMW Plant Spartanburg</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#SouthCarolina"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#BMWX5Specification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">BMW X5</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#BMWSpartanburgPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SouthCarolina">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">South Carolina</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#KiaCorporation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Kia Corporation</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#KiaTellurideSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#DearbornTruckPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Dearborn Truck Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Michigan"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#FortWayneAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Fort Wayne Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Indiana"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Ohio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Ohio</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HondaMotorCompany">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Honda Motor Company</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#HondaCRVSpecification"/>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#HondaCivicSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Crossover Utility Vehicle</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#SportUtilityVehicleCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#FordMustangMachESpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Ford Mustang Mach-E</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#CuautitlanAssemblyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#pertainsToRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">pertains to region</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to the area supplying the counts for the observation.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HondaEastLibertyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Honda East Liberty Auto Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Ohio"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#modelAssembledAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">model assembled at</rdfs:label>
+    <skos:definition xml:lang="en">Relates a model specification to a facility that assembles vehicles conforming to that specification.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#isIllustrative">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">is illustrative</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to true when its counts are provided as synthetic teaching data.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#isAboutModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is about model</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to the model being counted.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HondaIndianaAutoPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Honda Indiana Auto Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Indiana"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#FordMotorCompany">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Ford Motor Company</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#FordF150Specification"/>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#FordMustangMachESpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#vehiclesPerThousandResidents">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">vehicles per thousand residents</rdfs:label>
+    <skos:definition xml:lang="en">Relates a registration observation to one thousand times the registration count divided by the resident population.</skos:definition>
+    <rdfs:domain rdf:resource="https://example.org/ontology/vmo-revised#RegistrationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#VolkswagenChattanoogaPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Volkswagen Chattanooga Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Tennessee"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#MercedesBenzGroupAG">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Mercedes-Benz Group AG</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#MercedesBenzGLESpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne24c5aeb73354a04bec0f00206d56fba">
+    <rdf:first rdf:resource="https://example.org/ontology/vmo-revised#facilityLocatedIn"/>
+    <rdf:rest rdf:nodeID="N63c29c839a774832b28e3b3b1fb12058"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Ram1500Specification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Ram 1500</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#LightDutyPickupTruckCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#SterlingHeightsAssemblyPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#Missouri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#GeographicArea"/>
+    <rdfs:label xml:lang="en">Missouri</rdfs:label>
+    <vmo:areaWithin rdf:resource="https://example.org/ontology/vmo-revised#UnitedStatesOfAmerica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SedanCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleCategory"/>
+    <rdfs:label xml:lang="en">Sedan</rdfs:label>
+    <vmo:broaderCategory rdf:resource="https://example.org/ontology/vmo-revised#AutomobileCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SterlingHeightsAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Sterling Heights Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Michigan"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#HyundaiMotorCompany">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleManufacturer"/>
+    <rdfs:label xml:lang="en">Hyundai Motor Company</rdfs:label>
+    <vmo:producesModel rdf:resource="https://example.org/ontology/vmo-revised#HyundaiTucsonSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63c29c839a774832b28e3b3b1fb12058">
+    <rdf:first rdf:resource="https://example.org/ontology/vmo-revised#areaWithin"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#MercedesBenzGLESpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#VehicleModelSpecification"/>
+    <rdfs:label xml:lang="en">Mercedes-Benz GLE</rdfs:label>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#MidsizeSportUtilityVehicleCategory"/>
+    <vmo:vehicleCategory rdf:resource="https://example.org/ontology/vmo-revised#CrossoverUtilityVehicleCategory"/>
+    <vmo:modelAssembledAt rdf:resource="https://example.org/ontology/vmo-revised#MercedesTuscaloosaPlant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#SilaoAssemblyPlant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/vmo-revised#AssemblyFacility"/>
+    <rdfs:label xml:lang="en">Silao Assembly Plant</rdfs:label>
+    <vmo:facilityLocatedIn rdf:resource="https://example.org/ontology/vmo-revised#Guanajuato"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/vmo-revised#AssemblyFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">assembly facility</rdfs:label>
+    <skos:definition xml:lang="en">A material object configured as a plant for assembling vehicles.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000030"/>
+  </rdf:Description>
+</rdf:RDF>

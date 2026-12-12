@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="https://example.org/ontology/day5/capstone#"
+   xmlns:bfo="http://purl.obolibrary.org/obo/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#VibrationR17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#VibrationMeasurementDatum"/>
+    <rdfs:label xml:lang="en">Vibration measurement datum in R-17</rdfs:label>
+    <vibrationMillimetersPerSecond rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.2</vibrationMillimetersPerSecond>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n1611f12b1535478b888f920c926db8e9b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n1611f12b1535478b888f920c926db8e9b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#Inspection17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdfs:label xml:lang="en">Inspection 17</rdfs:label>
+    <performedBy rdf:resource="https://example.org/ontology/day5/capstone#Alex"/>
+    <inspects rdf:resource="https://example.org/ontology/day5/capstone#PumpP17"/>
+    <governedBy rdf:resource="https://example.org/ontology/day5/capstone#PumpInspectionProcedure"/>
+    <producesReport rdf:resource="https://example.org/ontology/day5/capstone#ReportR17"/>
+    <bfo:BFO_0000055 rdf:resource="https://example.org/ontology/day5/capstone#AlexTechnicianRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+    <rdfs:label xml:lang="en">Day 5 pump inspection capstone</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#ReplaceBearingP17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#MaintenanceActionSpecification"/>
+    <rdfs:label xml:lang="en">Replace bearing</rdfs:label>
+    <rdfs:comment xml:lang="en">The bearing replacement specified for Pump P-17.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#DocumentedInspection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n1611f12b1535478b888f920c926db8e9b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#PumpInspectionProcedure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#InspectionProcedure"/>
+    <rdfs:label xml:lang="en">Pump inspection procedure</rdfs:label>
+    <inspectionIntervalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">30</inspectionIntervalDays>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#WorkOrderW22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#WorkOrder"/>
+    <rdfs:label xml:lang="en">W-22</rdfs:label>
+    <requests rdf:resource="https://example.org/ontology/day5/capstone#ReplaceBearingP17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#InspectionReport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#inspectionIntervalDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#InspectionProcedure"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#ReportR17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#InspectionReport"/>
+    <rdfs:label xml:lang="en">R-17</rdfs:label>
+    <recordsVibration rdf:resource="https://example.org/ontology/day5/capstone#VibrationR17"/>
+    <recommends rdf:resource="https://example.org/ontology/day5/capstone#ReplaceBearingP17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#producesReport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#InspectionReport"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#Inspection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <skos:definition xml:lang="en">A process that examines equipment to assess its condition.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#PumpP17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#Pump"/>
+    <rdfs:label xml:lang="en">P-17</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#VibrationMeasurementDatum">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <skos:definition xml:lang="en">A generically dependent continuant that records a measured vibration velocity as a numeric value in a specified unit.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#performedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#Person"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000057"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#vibrationMillimetersPerSecond">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#VibrationMeasurementDatum"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#AlexTechnicianRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#TechnicianRole"/>
+    <rdfs:label xml:lang="en">Alex's technician role</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#InspectionProcedure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <skos:definition xml:lang="en">An information artifact that prescribes how or when equipment inspections are to be carried out.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#requests">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#WorkOrder"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#MaintenanceActionSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#Alex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ontology/day5/capstone#Person"/>
+    <rdfs:label xml:lang="en">Alex</rdfs:label>
+    <bfo:BFO_0000196 rdf:resource="https://example.org/ontology/day5/capstone#AlexTechnicianRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#Pump">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000030"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#TechnicianRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n1611f12b1535478b888f920c926db8e9b3">
+    <rdf:first rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdf:rest rdf:nodeID="n1611f12b1535478b888f920c926db8e9b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#recordsVibration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#InspectionReport"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#VibrationMeasurementDatum"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n1611f12b1535478b888f920c926db8e9b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ontology/day5/capstone#producesReport"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ontology/day5/capstone#InspectionReport"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#inspects">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#Pump"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000057"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#recommends">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#InspectionReport"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#MaintenanceActionSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#WorkOrder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#governedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/day5/capstone#Inspection"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/day5/capstone#InspectionProcedure"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n1611f12b1535478b888f920c926db8e9b4">
+    <rdf:first rdf:nodeID="n1611f12b1535478b888f920c926db8e9b2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ontology/day5/capstone#MaintenanceActionSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>

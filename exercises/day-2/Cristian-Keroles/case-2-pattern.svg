@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" role="img" aria-labelledby="title">
+<title id="title">Case 2 Aircraft Approach Speed Design Pattern</title>
+<defs>
+  <marker id="obj-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0L9 4L0 8Z" fill="#2b4c7e"/>
+  </marker>
+  <marker id="data-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0L9 4L0 8Z" fill="#9a5b13"/>
+  </marker>
+</defs>
+
+<rect width="1180" height="720" fill="#ffffff"/>
+
+<!-- Title -->
+<text x="32" y="38" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b40">Case 2: Airbus A321-111 Designed vs. Measured Approach Speed</text>
+
+<!-- Legend -->
+<rect x="32" y="54" width="1116" height="44" rx="6" fill="#f7f9fc" stroke="#cbd5e1"/>
+<rect x="48" y="66" width="28" height="20" rx="10" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="84" y="81" font-family="Arial,sans-serif" font-size="13" fill="#172b40">Class</text>
+
+<rect x="150" y="66" width="28" height="20" rx="3" fill="#ddf2e6" stroke="#2f6f4e" stroke-width="1.5"/>
+<text x="186" y="81" font-family="Arial,sans-serif" font-size="13" fill="#172b40">Named individual</text>
+
+<rect x="322" y="66" width="28" height="20" rx="3" fill="#fff3d6" stroke="#9a5b13" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="358" y="81" font-family="Arial,sans-serif" font-size="13" fill="#172b40">Literal value</text>
+
+<line x1="470" y1="76" x2="520" y2="76" stroke="#2b4c7e" stroke-width="1.8" marker-end="url(#obj-arrow)"/>
+<text x="530" y="81" font-family="Arial,sans-serif" font-size="13" fill="#172b40">Object property / rdf:type / subClassOf</text>
+
+<line x1="795" y1="76" x2="845" y2="76" stroke="#9a5b13" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#data-arrow)"/>
+<text x="855" y="81" font-family="Arial,sans-serif" font-size="13" fill="#172b40">Data property</text>
+
+<!-- Class Hierarchy (Top / Right) -->
+<!-- MaxSpeed -> Aircraft Design -> BFO GDC -->
+<rect x="430" y="135" width="160" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="510" y="159" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">MaxSpeed</text>
+
+<line x1="590" y1="154" x2="672" y2="154" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="631" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">subClassOf</text>
+
+<rect x="676" y="135" width="170" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="761" y="159" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Aircraft Design</text>
+
+<!-- Average Maximum Knot -> Measurement -> BFO GDC -->
+<rect x="405" y="220" width="210" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="510" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Average Maximum Knot</text>
+
+<line x1="615" y1="239" x2="672" y2="239" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="644" y="231" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">subClassOf</text>
+
+<rect x="676" y="220" width="170" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="761" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Measurement</text>
+
+<!-- Knot -> Measurement Unit -> BFO GDC -->
+<rect x="430" y="305" width="160" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="510" y="329" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Knot</text>
+
+<line x1="590" y1="324" x2="672" y2="324" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="631" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">subClassOf</text>
+
+<rect x="676" y="305" width="170" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="761" y="329" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Measurement Unit</text>
+
+<!-- BFO Generically Dependent Continuant -->
+<rect x="928" y="210" width="220" height="58" rx="24" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="1038" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#172b40">BFO: generically</text>
+<text x="1038" y="254" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#172b40">dependent continuant</text>
+
+<line x1="846" y1="154" x2="925" y2="225" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="896" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2b4c7e">subClassOf</text>
+
+<line x1="846" y1="239" x2="924" y2="239" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="885" y="231" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2b4c7e">subClassOf</text>
+
+<line x1="846" y1="324" x2="925" y2="254" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="896" y="306" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2b4c7e">subClassOf</text>
+
+<!-- Aircraft -> BFO Material Entity -->
+<rect x="676" y="565" width="170" height="38" rx="19" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="761" y="589" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">Aircraft</text>
+
+<line x1="846" y1="584" x2="924" y2="584" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="885" y="576" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2b4c7e">subClassOf</text>
+
+<rect x="928" y="560" width="220" height="48" rx="22" fill="#dceaff" stroke="#2b4c7e" stroke-width="1.5"/>
+<text x="1038" y="589" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#172b40">BFO: material entity</text>
+
+<!-- Named Individuals (Left / Center) -->
+<!-- MaxSpeed_142 -->
+<rect x="42" y="220" width="220" height="48" rx="4" fill="#ddf2e6" stroke="#2f6f4e" stroke-width="1.5"/>
+<text x="152" y="249" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172b40">MaxSpeed_142</text>
+
+<!-- AverageMaximumKnot_139 -->
+<rect x="42" y="455" width="220" height="48" rx="4" fill="#ddf2e6" stroke="#2f6f4e" stroke-width="1.5"/>
+<text x="152" y="484" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172b40">AverageMaximumKnot_139</text>
+
+<!-- Knot_1 -->
+<rect x="430" y="415" width="160" height="44" rx="4" fill="#ddf2e6" stroke="#2f6f4e" stroke-width="1.5"/>
+<text x="510" y="442" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172b40">Knot_1 ("knot")</text>
+
+<!-- A321-111 -->
+<rect x="430" y="562" width="160" height="44" rx="4" fill="#ddf2e6" stroke="#2f6f4e" stroke-width="1.5"/>
+<text x="510" y="589" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172b40">A321-111</text>
+
+<!-- Literal Values -->
+<rect x="42" y="128" width="220" height="36" rx="4" fill="#fff3d6" stroke="#9a5b13" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="152" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#5c360b">"142"^^xsd:decimal</text>
+
+<rect x="42" y="590" width="220" height="36" rx="4" fill="#fff3d6" stroke="#9a5b13" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="152" y="613" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#5c360b">"139"^^xsd:decimal</text>
+
+<!-- Instance -> Type Arrows -->
+<line x1="262" y1="226" x2="427" y2="158" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="336" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">rdf:type</text>
+
+<line x1="230" y1="455" x2="430" y2="262" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="322" y="346" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">rdf:type</text>
+
+<line x1="510" y1="415" x2="510" y2="346" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="542" y="384" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">rdf:type</text>
+
+<line x1="590" y1="584" x2="672" y2="584" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="631" y="576" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">rdf:type</text>
+
+<!-- Data Property Arrows -->
+<line x1="152" y1="220" x2="152" y2="167" stroke="#9a5b13" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#data-arrow)"/>
+<text x="160" y="198" font-family="Arial,sans-serif" font-size="12" fill="#9a5b13">has_measurement_value</text>
+
+<line x1="152" y1="503" x2="152" y2="586" stroke="#9a5b13" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#data-arrow)"/>
+<text x="160" y="550" font-family="Arial,sans-serif" font-size="12" fill="#9a5b13">has_measurement_value</text>
+
+<!-- Object Property Arrows -->
+<!-- MaxSpeed_142 uses_measurement_unit Knot_1 -->
+<line x1="262" y1="252" x2="427" y2="422" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="358" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e" transform="rotate(46 358 328)">uses_measurement_unit</text>
+
+<!-- MaxSpeed_142 is_about A321-111 -->
+<path d="M 210 268 C 250 385, 340 495, 427 568" fill="none" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="315" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">is_about</text>
+
+<!-- AverageMaximumKnot_139 uses_measurement_unit Knot_1 -->
+<line x1="262" y1="472" x2="426" y2="440" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="348" y="446" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">uses_measurement_unit</text>
+
+<!-- AverageMaximumKnot_139 is_about A321-111 -->
+<line x1="262" y1="496" x2="427" y2="574" stroke="#2b4c7e" stroke-width="1.5" marker-end="url(#obj-arrow)"/>
+<text x="355" y="553" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#2b4c7e">is_about</text>
+
+<!-- Footer note -->
+<text x="32" y="694" font-family="Arial,sans-serif" font-size="12" fill="#475569">Matches case-2.owl: separates designed maximum approach speed (Aircraft Design) from observed average across 5 approaches (Measurement), both about material entity A321-111.</text>
+</svg>
