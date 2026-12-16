@@ -1,0 +1,141 @@
+@prefix : <https://example.org/ontology/restaurant-reservations#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/restaurant-reservations> a owl:Ontology ;
+ rdfs:label "Restaurant Reservation Ontology"@en ;
+ owl:versionInfo "1.0; CCO 2.2 alignment" ;
+ rdfs:comment "Self-contained local alignment to selected CCO/BFO IRIs, without remote imports. Reservations and slots are information entities, not dining processes. Test snapshot is complete for the listed restaurant tables and times only. Availability is computed using SPARQL and half-open intervals [start,end), not inferred from missing OWL assertions."@en .
+
+# Selected upper-ontology alignment (not a replacement for the full CCO/BFO).
+bfo:BFO_0000001 a owl:Class ; rdfs:label "entity" .
+bfo:BFO_0000002 a owl:Class ; rdfs:label "continuant" ; rdfs:subClassOf bfo:BFO_0000001 .
+bfo:BFO_0000003 a owl:Class ; rdfs:label "occurrent" ; rdfs:subClassOf bfo:BFO_0000001 ; owl:disjointWith bfo:BFO_0000002 .
+bfo:BFO_0000004 a owl:Class ; rdfs:label "independent continuant" ; rdfs:subClassOf bfo:BFO_0000002 .
+bfo:BFO_0000031 a owl:Class ; rdfs:label "generically dependent continuant" ; rdfs:subClassOf bfo:BFO_0000002 ; owl:disjointWith bfo:BFO_0000004 .
+bfo:BFO_0000020 a owl:Class ; rdfs:label "specifically dependent continuant" ; rdfs:subClassOf bfo:BFO_0000002 ; owl:disjointWith bfo:BFO_0000004, bfo:BFO_0000031 .
+bfo:BFO_0000040 a owl:Class ; rdfs:label "material entity" ; rdfs:subClassOf bfo:BFO_0000004 .
+bfo:BFO_0000017 a owl:Class ; rdfs:label "realizable entity" ; rdfs:subClassOf bfo:BFO_0000020 .
+bfo:BFO_0000023 a owl:Class ; rdfs:label "role" ; rdfs:subClassOf bfo:BFO_0000017 .
+bfo:BFO_0000015 a owl:Class ; rdfs:label "process" ; rdfs:subClassOf bfo:BFO_0000003 .
+cco:ont00000958 a owl:Class ; rdfs:label "Information Content Entity" ; rdfs:subClassOf bfo:BFO_0000031 .
+cco:ont00000853 a owl:Class ; rdfs:label "Descriptive Information Content Entity" ; rdfs:subClassOf cco:ont00000958 .
+cco:ont00000965 a owl:Class ; rdfs:label "Prescriptive Information Content Entity" ; rdfs:subClassOf cco:ont00000958 .
+cco:ont00000995 a owl:Class ; rdfs:label "Material Artifact" ; rdfs:subClassOf bfo:BFO_0000040 .
+cco:ont00001102 a owl:Class ; rdfs:label "Commercial Facility" ; rdfs:subClassOf cco:ont00000995 .
+cco:ont00001262 a owl:Class ; rdfs:label "Person" ; rdfs:subClassOf bfo:BFO_0000040 .
+cco:ont00000005 a owl:Class ; rdfs:label "Act" ; rdfs:subClassOf bfo:BFO_0000015 .
+bfo:BFO_0000196 a owl:ObjectProperty ; rdfs:label "bearer of" .
+bfo:BFO_0000057 a owl:ObjectProperty ; rdfs:label "has participant" .
+cco:ont00001808 a owl:ObjectProperty ; rdfs:label "is about" .
+cco:ont00001921 a owl:ObjectProperty ; rdfs:label "has input" .
+cco:ont00001986 a owl:ObjectProperty ; rdfs:label "has output" .
+skos:definition a owl:AnnotationProperty .
+
+# Domain classes
+:Restaurant a owl:Class ; rdfs:label "Restaurant" ; rdfs:subClassOf cco:ont00001102 ; skos:definition "A Commercial Facility that is designed for preparing and serving meals to customers." .
+:DiningTable a owl:Class ; rdfs:label "Dining table" ; rdfs:subClassOf cco:ont00000995, [ a owl:Restriction ; owl:onProperty :locatedAtRestaurant ; owl:someValuesFrom :Restaurant ], [ a owl:Restriction ; owl:onProperty :seatingCapacity ; owl:someValuesFrom xsd:positiveInteger ] ; skos:definition "A Material Artifact that is designed to support the serving and consumption of meals by seated diners." .
+:CustomerRole a owl:Class ; rdfs:label "Customer role" ; rdfs:subClassOf bfo:BFO_0000023 ; skos:definition "A Role that inheres in a person in virtue of that person's arrangement to receive restaurant dining services." .
+:HostRole a owl:Class ; rdfs:label "Restaurant host role" ; rdfs:subClassOf bfo:BFO_0000023 ; skos:definition "A Role that inheres in a person in virtue of that person's responsibility for receiving and seating restaurant customers." .
+:Customer a owl:Class ; rdfs:label "Customer" ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cco:ont00001262 [ a owl:Restriction ; owl:onProperty bfo:BFO_0000196 ; owl:someValuesFrom :CustomerRole ] ) ] ; skos:definition "A Person that bears a Customer Role." .
+:RestaurantHost a owl:Class ; rdfs:label "Restaurant host" ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cco:ont00001262 [ a owl:Restriction ; owl:onProperty bfo:BFO_0000196 ; owl:someValuesFrom :HostRole ] ) ] ; skos:definition "A Person that bears a Restaurant Host Role." .
+:ReservationInformation a owl:Class ; rdfs:label "Restaurant reservation information" ; rdfs:subClassOf cco:ont00000853,
+ [ a owl:Restriction ; owl:onProperty :reservedBy ; owl:someValuesFrom :Customer ],
+ [ a owl:Restriction ; owl:onProperty :reservesSlot ; owl:someValuesFrom :ReservationSlotInformation ],
+ [ a owl:Restriction ; owl:onProperty :partySize ; owl:someValuesFrom xsd:positiveInteger ],
+ [ a owl:Restriction ; owl:onProperty :bookingName ; owl:someValuesFrom xsd:string ],
+ [ a owl:Restriction ; owl:onProperty :hasStatus ; owl:someValuesFrom :ReservationStatusInformation ] ;
+ skos:definition "A Descriptive Information Content Entity that records an arrangement for a specified party to receive dining services at a restaurant during a scheduled interval." .
+:ReservationSlotInformation a owl:Class ; rdfs:label "Reservation slot information" ; rdfs:subClassOf cco:ont00000958,
+ [ a owl:Restriction ; owl:onProperty :slotTable ; owl:someValuesFrom :DiningTable ],
+ [ a owl:Restriction ; owl:onProperty :slotStart ; owl:someValuesFrom xsd:dateTime ],
+ [ a owl:Restriction ; owl:onProperty :slotEnd ; owl:someValuesFrom xsd:dateTime ] ;
+ skos:definition "An Information Content Entity that specifies a scheduled interval during which a particular dining table may be allocated to a party." .
+:ReservationRequest a owl:Class ; rdfs:label "Reservation request" ; rdfs:subClassOf cco:ont00000965,
+ [ a owl:Restriction ; owl:onProperty :requestedBy ; owl:someValuesFrom :Customer ],
+ [ a owl:Restriction ; owl:onProperty :requestedRestaurant ; owl:someValuesFrom :Restaurant ],
+ [ a owl:Restriction ; owl:onProperty :requestedStart ; owl:someValuesFrom xsd:dateTime ],
+ [ a owl:Restriction ; owl:onProperty :requestedPartySize ; owl:someValuesFrom xsd:positiveInteger ] ; skos:definition "A Prescriptive Information Content Entity that requests allocation of dining services for a party at a specified restaurant and time." .
+:ReservationStatusInformation a owl:Class ; rdfs:label "Reservation status information" ; rdfs:subClassOf cco:ont00000853 ; skos:definition "A Descriptive Information Content Entity that identifies the operational state of a restaurant reservation in a scheduling system." .
+:ReservationAct a owl:Class ; rdfs:label "Reservation act" ; rdfs:subClassOf cco:ont00000005, [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom :ReservationRequest ], [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom :ReservationInformation ] ; skos:definition "An Act that establishes a dining reservation by processing a reservation request and producing reservation information." .
+:ReservationRetrievalAct a owl:Class ; rdfs:label "Reservation retrieval act" ; rdfs:subClassOf cco:ont00000005, [ a owl:Restriction ; owl:onProperty bfo:BFO_0000057 ; owl:someValuesFrom :RestaurantHost ], [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom :ReservationInformation ] ; skos:definition "An Act in which a restaurant host accesses existing reservation information to identify a scheduled booking." .
+:CustomerCheckInAct a owl:Class ; rdfs:label "Customer check-in act" ; rdfs:subClassOf cco:ont00000005, [ a owl:Restriction ; owl:onProperty bfo:BFO_0000057 ; owl:someValuesFrom :Customer ], [ a owl:Restriction ; owl:onProperty bfo:BFO_0000057 ; owl:someValuesFrom :RestaurantHost ], [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom :ReservationInformation ] ; skos:definition "An Act in which a restaurant host verifies an arriving customer's reservation." .
+:DiningAct a owl:Class ; rdfs:label "Dining act" ; rdfs:subClassOf cco:ont00000005 ; skos:definition "An Act in which a person consumes a meal at a restaurant." .
+
+# Object properties
+:locatedAtRestaurant a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "located at restaurant" ; rdfs:domain :DiningTable ; rdfs:range :Restaurant ; skos:definition "Relates a dining table to the restaurant at which it is stationed in the scheduling snapshot." .
+:reservedBy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "reserved by" ; rdfs:domain :ReservationInformation ; rdfs:range :Customer ; rdfs:subPropertyOf cco:ont00001808 ; skos:definition "Relates reservation information to the customer responsible for the booking." .
+:reservesSlot a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "reserves slot" ; rdfs:domain :ReservationInformation ; rdfs:range :ReservationSlotInformation ; skos:definition "Relates reservation information to the scheduled table allocation it records." .
+:slotTable a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "slot table" ; rdfs:domain :ReservationSlotInformation ; rdfs:range :DiningTable ; rdfs:subPropertyOf cco:ont00001808 ; skos:definition "Relates slot information to the dining table it identifies." .
+:hasStatus a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "has reservation status" ; rdfs:domain :ReservationInformation ; rdfs:range :ReservationStatusInformation ; skos:definition "Relates a reservation record to its current operational status in the snapshot." .
+:requestedBy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "requested by" ; rdfs:domain :ReservationRequest ; rdfs:range :Customer ; skos:definition "Relates a reservation request to its requesting customer." .
+:requestedRestaurant a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "requested restaurant" ; rdfs:domain :ReservationRequest ; rdfs:range :Restaurant ; skos:definition "Relates a reservation request to the restaurant requested." .
+
+# Datatype properties
+:seatingCapacity a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "seating capacity" ; rdfs:domain :DiningTable ; rdfs:range xsd:positiveInteger ; skos:definition "The maximum number of diners accommodated by a dining table in this scheduling model." .
+:partySize a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "party size" ; rdfs:domain :ReservationInformation ; rdfs:range xsd:positiveInteger ; skos:definition "The number of diners specified by a reservation." .
+:bookingName a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "booking name" ; rdfs:domain :ReservationInformation ; rdfs:range xsd:string ; skos:definition "The text used to identify a booking during reservation retrieval." .
+:bookingID a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "booking identifier" ; rdfs:domain :ReservationInformation ; rdfs:range xsd:string ; skos:definition "The identifier assigned to a reservation by its scheduling system." .
+:slotStart a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "slot start" ; rdfs:domain :ReservationSlotInformation ; rdfs:range xsd:dateTime ; skos:definition "The scheduled inclusive start instant specified by slot information." .
+:slotEnd a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "slot end" ; rdfs:domain :ReservationSlotInformation ; rdfs:range xsd:dateTime ; skos:definition "The scheduled exclusive end instant specified by slot information." .
+:requestedStart a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "requested start" ; rdfs:domain :ReservationRequest ; rdfs:range xsd:dateTime ; skos:definition "The dining start instant specified by a reservation request." .
+:requestedPartySize a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "requested party size" ; rdfs:domain :ReservationRequest ; rdfs:range xsd:positiveInteger ; skos:definition "The number of diners specified by a reservation request." .
+
+# Named individuals: fictional test snapshot, December 18, 2026, Eastern time.
+:OakRestaurant a owl:NamedIndividual, :Restaurant ; rdfs:label "Oak Restaurant" .
+:Table1 a owl:NamedIndividual, :DiningTable ; rdfs:label "Table 1" ; :locatedAtRestaurant :OakRestaurant ; :seatingCapacity "4"^^xsd:positiveInteger .
+:Table2 a owl:NamedIndividual, :DiningTable ; rdfs:label "Table 2" ; :locatedAtRestaurant :OakRestaurant ; :seatingCapacity "6"^^xsd:positiveInteger .
+:Table3 a owl:NamedIndividual, :DiningTable ; rdfs:label "Table 3" ; :locatedAtRestaurant :OakRestaurant ; :seatingCapacity "8"^^xsd:positiveInteger .
+:Confirmed a owl:NamedIndividual, :ReservationStatusInformation ; rdfs:label "Confirmed" .
+:CheckedIn a owl:NamedIndividual, :ReservationStatusInformation ; rdfs:label "Checked in" .
+:Cancelled a owl:NamedIndividual, :ReservationStatusInformation ; rdfs:label "Cancelled" .
+:Completed a owl:NamedIndividual, :ReservationStatusInformation ; rdfs:label "Completed" .
+[] a owl:AllDifferent ; owl:distinctMembers ( :Confirmed :CheckedIn :Cancelled :Completed ) .
+:Macintosh a owl:NamedIndividual, :Customer ; rdfs:label "Alex Macintosh" ; bfo:BFO_0000196 :MacintoshRole .
+:Lee a owl:NamedIndividual, :Customer ; rdfs:label "Jordan Lee" ; bfo:BFO_0000196 :LeeRole .
+:Patel a owl:NamedIndividual, :Customer ; rdfs:label "Sam Patel" ; bfo:BFO_0000196 :PatelRole .
+:Garcia a owl:NamedIndividual, :Customer ; rdfs:label "Taylor Garcia" ; bfo:BFO_0000196 :GarciaRole .
+:Host a owl:NamedIndividual, :RestaurantHost ; rdfs:label "Morgan Reed" ; bfo:BFO_0000196 :MorganHostRole .
+:MacintoshRole a owl:NamedIndividual, :CustomerRole .
+:LeeRole a owl:NamedIndividual, :CustomerRole .
+:PatelRole a owl:NamedIndividual, :CustomerRole .
+:GarciaRole a owl:NamedIndividual, :CustomerRole .
+:MorganHostRole a owl:NamedIndividual, :HostRole .
+:Slot1 a owl:NamedIndividual, :ReservationSlotInformation ; :slotTable :Table1 ; :slotStart "2026-12-18T18:00:00-05:00"^^xsd:dateTime ; :slotEnd "2026-12-18T19:30:00-05:00"^^xsd:dateTime .
+:Slot2 a owl:NamedIndividual, :ReservationSlotInformation ; :slotTable :Table2 ; :slotStart "2026-12-18T18:00:00-05:00"^^xsd:dateTime ; :slotEnd "2026-12-18T19:30:00-05:00"^^xsd:dateTime .
+:Slot3 a owl:NamedIndividual, :ReservationSlotInformation ; :slotTable :Table3 ; :slotStart "2026-12-18T19:00:00-05:00"^^xsd:dateTime ; :slotEnd "2026-12-18T20:30:00-05:00"^^xsd:dateTime .
+:Slot4 a owl:NamedIndividual, :ReservationSlotInformation ; :slotTable :Table2 ; :slotStart "2026-12-18T19:30:00-05:00"^^xsd:dateTime ; :slotEnd "2026-12-18T21:00:00-05:00"^^xsd:dateTime .
+:Slot5 a owl:NamedIndividual, :ReservationSlotInformation ; :slotTable :Table3 ; :slotStart "2026-12-18T19:30:00-05:00"^^xsd:dateTime ; :slotEnd "2026-12-18T21:00:00-05:00"^^xsd:dateTime .
+:Reservation1 a owl:NamedIndividual, :ReservationInformation ; rdfs:label "Reservation R-001" ; :bookingID "R-001" ; :bookingName "Macintosh" ; :reservedBy :Macintosh ; :reservesSlot :Slot2 ; :partySize "6"^^xsd:positiveInteger ; :hasStatus :Confirmed .
+:Reservation2 a owl:NamedIndividual, :ReservationInformation ; rdfs:label "Reservation R-002" ; :bookingID "R-002" ; :bookingName "Lee" ; :reservedBy :Lee ; :reservesSlot :Slot1 ; :partySize "4"^^xsd:positiveInteger ; :hasStatus :Confirmed .
+:Reservation3 a owl:NamedIndividual, :ReservationInformation ; rdfs:label "Reservation R-003" ; :bookingID "R-003" ; :bookingName "Patel" ; :reservedBy :Patel ; :reservesSlot :Slot3 ; :partySize "8"^^xsd:positiveInteger ; :hasStatus :Confirmed .
+:Reservation4 a owl:NamedIndividual, :ReservationInformation ; rdfs:label "Reservation R-004" ; :bookingID "R-004" ; :bookingName "Garcia" ; :reservedBy :Garcia ; :reservesSlot :Slot4 ; :partySize "6"^^xsd:positiveInteger ; :hasStatus :Cancelled .
+:Request1 a owl:NamedIndividual, :ReservationRequest ; :requestedBy :Macintosh ; :requestedRestaurant :OakRestaurant ; :requestedStart "2026-12-18T18:00:00-05:00"^^xsd:dateTime ; :requestedPartySize "6"^^xsd:positiveInteger .
+:BookingAct1 a owl:NamedIndividual, :ReservationAct ; bfo:BFO_0000057 :Macintosh ; cco:ont00001921 :Request1 ; cco:ont00001986 :Reservation1 .
+:LookupAct1 a owl:NamedIndividual, :ReservationRetrievalAct ; bfo:BFO_0000057 :Host ; cco:ont00001921 :Reservation1 .
+
+# Competency queries (paste into a SPARQL engine; all use explicit snapshot data).
+# PREFIX : <https://example.org/ontology/restaurant-reservations#>
+# PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Q1: active bookings starting at 6 pm on the test date. Expected: 2.
+# SELECT (COUNT(DISTINCT ?r) AS ?count) WHERE {
+# ?r :hasStatus ?status ; :reservesSlot ?s . VALUES ?status { :Confirmed :CheckedIn }
+# ?s :slotStart ?start ; :slotTable/:locatedAtRestaurant :OakRestaurant .
+# FILTER (?start = "2026-12-18T18:00:00-05:00"^^xsd:dateTime) }
+# Q2: available slots for six at 7:30 pm. Expected: Slot4 only.
+# SELECT DISTINCT ?slot ?table WHERE {
+# ?slot a :ReservationSlotInformation ; :slotStart ?start ; :slotEnd ?end ; :slotTable ?table .
+# ?table :locatedAtRestaurant :OakRestaurant ; :seatingCapacity ?capacity .
+# FILTER (?capacity >= 6 && ?start = "2026-12-18T19:30:00-05:00"^^xsd:dateTime && ?end >= "2026-12-18T21:00:00-05:00"^^xsd:dateTime)
+# FILTER NOT EXISTS { ?r :hasStatus ?status ; :reservesSlot ?occupied . VALUES ?status { :Confirmed :CheckedIn }
+# ?occupied :slotTable ?table ; :slotStart ?os ; :slotEnd ?oe . FILTER (?os < ?end && ?start < ?oe) } }
+# Q3: Macintosh booking details. Expected: R-001, six, Table2, 18:00–19:30, Confirmed.
+# SELECT ?id ?name ?size ?start ?end ?table ?status WHERE {
+# ?r :bookingID ?id ; :bookingName ?name ; :partySize ?size ; :hasStatus ?status ; :reservesSlot ?slot .
+# ?slot :slotStart ?start ; :slotEnd ?end ; :slotTable ?table .
+# FILTER (LCASE(STR(?name)) = "macintosh") }

@@ -1,0 +1,275 @@
+@prefix :     <http://example.org/maintenance#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/maintenance> a owl:Ontology ;
+    rdfs:label "Pump Maintenance Ontology" ;
+    rdfs:comment "Models maintenance procedures, inspections, resulting reports, findings, requested actions and work orders." .
+
+##############################################################
+# CLASSES
+##############################################################
+
+# --- Continuants: things that exist ---
+:Equipment a owl:Class ;
+    rdfs:label "Equipment" .
+
+:Pump a owl:Class ;
+    rdfs:subClassOf :Equipment ;
+    rdfs:label "Pump" .
+
+:Person a owl:Class ;
+    rdfs:label "Person" .
+
+:Technician a owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Technician" .
+
+# --- Specifications / plans (what SHOULD be done) ---
+:Procedure a owl:Class ;
+    rdfs:label "Procedure" ;
+    rdfs:comment "A prescriptive specification of how and how often something should be done. Distinct from any performance of it." .
+
+:InspectionProcedure a owl:Class ;
+    rdfs:subClassOf :Procedure ;
+    rdfs:label "Inspection procedure" .
+
+:ScheduleInterval a owl:Class ;
+    rdfs:label "Schedule interval" ;
+    rdfs:comment "A recurrence interval prescribed by a procedure." .
+
+# --- Occurrents: things that happen (what WAS done) ---
+:MaintenanceActivity a owl:Class ;
+    rdfs:label "Maintenance activity" ;
+    rdfs:comment "An actual occurrence of maintenance-related work, as opposed to a plan for it." .
+
+:Inspection a owl:Class ;
+    rdfs:subClassOf :MaintenanceActivity ;
+    rdfs:label "Inspection" .
+
+# --- Requested/needed actions ---
+:MaintenanceAction a owl:Class ;
+    rdfs:label "Maintenance action" ;
+    rdfs:comment "A corrective or preventive action that may be needed, requested, or planned. Modeled as an entity so it can be referenced by findings and work orders before it is carried out." .
+
+:BearingReplacement a owl:Class ;
+    rdfs:subClassOf :MaintenanceAction ;
+    rdfs:label "Bearing replacement" .
+
+# --- Information entities ---
+:InformationEntity a owl:Class ;
+    rdfs:label "Information entity" ;
+    rdfs:comment "Content about the world, distinct from the physical thing or event it describes." .
+
+:Report a owl:Class ;
+    rdfs:subClassOf :InformationEntity ;
+    rdfs:label "Report" .
+
+:InspectionReport a owl:Class ;
+    rdfs:subClassOf :Report ;
+    rdfs:label "Inspection report" .
+
+:Measurement a owl:Class ;
+    rdfs:subClassOf :InformationEntity ;
+    rdfs:label "Measurement" ;
+    rdfs:comment "A recorded quantitative observation: a value, a unit, and what quantity of what thing it is about." .
+
+:VibrationMeasurement a owl:Class ;
+    rdfs:subClassOf :Measurement ;
+    rdfs:label "Vibration measurement" .
+
+:Finding a owl:Class ;
+    rdfs:subClassOf :InformationEntity ;
+    rdfs:label "Finding" ;
+    rdfs:comment "A conclusion or statement made in a report, e.g. that a maintenance need exists." .
+
+:MaintenanceNeedFinding a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Maintenance need finding" ;
+    rdfs:comment "A finding that some equipment requires a maintenance action." .
+
+:Unit a owl:Class ;
+    rdfs:label "Unit of measure" .
+
+# --- Directive documents ---
+:WorkOrder a owl:Class ;
+    rdfs:subClassOf :InformationEntity ;
+    rdfs:label "Work order" ;
+    rdfs:comment "A directive document requesting that one or more maintenance actions be carried out." .
+
+# Disjointness of the main top-level groupings
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Equipment :Person :Procedure :MaintenanceActivity
+                  :MaintenanceAction :InformationEntity ) .
+
+##############################################################
+# OBJECT PROPERTIES
+##############################################################
+
+# --- Procedure side ---
+:appliesToEquipmentClass a owl:ObjectProperty ;
+    rdfs:domain :Procedure ;
+    rdfs:range owl:Class ;
+    rdfs:label "applies to equipment class" ;
+    rdfs:comment "Class-level link: the procedure is intended for instances of this equipment class." .
+
+:hasInterval a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Procedure ;
+    rdfs:range :ScheduleInterval ;
+    rdfs:label "has interval" .
+
+# --- Inspection side ---
+:followsProcedure a owl:ObjectProperty ;
+    rdfs:domain :MaintenanceActivity ;
+    rdfs:range :Procedure ;
+    rdfs:label "follows procedure" .
+
+:performedBy a owl:ObjectProperty ;
+    rdfs:domain :MaintenanceActivity ;
+    rdfs:range :Person ;
+    owl:inverseOf :performs ;
+    rdfs:label "performed by" .
+
+:performs a owl:ObjectProperty ;
+    rdfs:label "performs" .
+
+:inspects a owl:ObjectProperty ;
+    rdfs:domain :Inspection ;
+    rdfs:range :Equipment ;
+    rdfs:label "inspects" .
+
+:produces a owl:ObjectProperty ;
+    rdfs:domain :MaintenanceActivity ;
+    rdfs:range :InformationEntity ;
+    owl:inverseOf :producedBy ;
+    rdfs:label "produces" .
+
+:producedBy a owl:ObjectProperty ;
+    rdfs:label "produced by" .
+
+# --- Report content ---
+:containsInformation a owl:ObjectProperty ;
+    rdfs:domain :Report ;
+    rdfs:range :InformationEntity ;
+    rdfs:label "contains information" ;
+    rdfs:comment "Super-property of everything a report can carry." .
+
+:records a owl:ObjectProperty ;
+    rdfs:subPropertyOf :containsInformation ;
+    rdfs:domain :Report ;
+    rdfs:range :Measurement ;
+    rdfs:label "records" .
+
+:states a owl:ObjectProperty ;
+    rdfs:subPropertyOf :containsInformation ;
+    rdfs:domain :Report ;
+    rdfs:range :Finding ;
+    rdfs:label "states" .
+
+# --- Measurement ---
+:aboutEquipment a owl:ObjectProperty ;
+    rdfs:domain :InformationEntity ;
+    rdfs:range :Equipment ;
+    rdfs:label "about equipment" ;
+    rdfs:comment "The equipment that a measurement or finding concerns." .
+
+:hasUnit a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Measurement ;
+    rdfs:range :Unit ;
+    rdfs:label "has unit" .
+
+# --- Finding -> action -> work order ---
+:indicatesNeedFor a owl:ObjectProperty ;
+    rdfs:domain :MaintenanceNeedFinding ;
+    rdfs:range :MaintenanceAction ;
+    rdfs:label "indicates need for" .
+
+:requestsAction a owl:ObjectProperty ;
+    rdfs:domain :WorkOrder ;
+    rdfs:range :MaintenanceAction ;
+    owl:inverseOf :requestedBy ;
+    rdfs:label "requests action" .
+
+:requestedBy a owl:ObjectProperty ;
+    rdfs:label "requested by" .
+
+:actsOn a owl:ObjectProperty ;
+    rdfs:domain :MaintenanceAction ;
+    rdfs:range :Equipment ;
+    rdfs:label "acts on" ;
+    rdfs:comment "The equipment the action is to be performed on." .
+
+##############################################################
+# DATATYPE PROPERTIES
+##############################################################
+
+:hasNumericValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Measurement ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has numeric value" .
+
+:hasDuration a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :ScheduleInterval ;
+    rdfs:range xsd:duration ;
+    rdfs:label "has duration" .
+
+:hasSymbol a owl:DatatypeProperty ;
+    rdfs:domain :Unit ;
+    rdfs:range xsd:string ;
+    rdfs:label "has symbol" .
+
+##############################################################
+# INDIVIDUALS
+##############################################################
+
+:Alex a :Technician ;
+    rdfs:label "Alex" .
+
+:Pump_P17 a :Pump ;
+    rdfs:label "Pump P-17" .
+
+:Interval_30Days a :ScheduleInterval ;
+    rdfs:label "30-day interval" ;
+    :hasDuration "P30D"^^xsd:duration .
+
+:PumpInspectionProcedure a :InspectionProcedure ;
+    rdfs:label "Pump inspection procedure" ;
+    :appliesToEquipmentClass :Pump ;
+    :hasInterval :Interval_30Days .
+
+:Inspection_17 a :Inspection ;
+    rdfs:label "Inspection 17" ;
+    :followsProcedure :PumpInspectionProcedure ;
+    :performedBy :Alex ;
+    :inspects :Pump_P17 ;
+    :produces :Report_R17 .
+
+:Report_R17 a :InspectionReport ;
+    rdfs:label "Report R-17" ;
+    :records :Measurement_Vibration_17 ;
+    :states :Finding_BearingNeed_17 .
+
+:Unit_mmPerS a :Unit ;
+    rdfs:label "millimetre per second" ;
+    :hasSymbol "mm/s" .
+
+:Measurement_Vibration_17 a :VibrationMeasurement ;
+    rdfs:label "Vibration measurement in Report R-17" ;
+    :aboutEquipment :Pump_P17 ;
+    :hasNumericValue "4.2"^^xsd:decimal ;
+    :hasUnit :Unit_mmPerS .
+
+:Finding_BearingNeed_17 a :MaintenanceNeedFinding ;
+    rdfs:label "Finding: Pump P-17 requires bearing replacement" ;
+    :aboutEquipment :Pump_P17 ;
+    :indicatesNeedFor :BearingReplacement_P17 .
+
+:BearingReplacement_P17 a :BearingReplacement ;
+    rdfs:label "Bearing replacement on Pump P-17" ;
+    :actsOn :Pump_P17 .
+
+:WorkOrder_W22 a :WorkOrder ;
+    rdfs:label "Work Order W-22" ;
+    :requestsAction :BearingReplacement_P17 .
