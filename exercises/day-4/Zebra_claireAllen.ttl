@@ -1,0 +1,666 @@
+@prefix : <http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/> .
+
+<http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/color_of
+:color_of rdf:type owl:ObjectProperty ;
+          owl:inverseOf :has_color ;
+          rdf:type owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :Color ;
+          rdfs:range :House .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/drinks
+:drinks rdf:type owl:ObjectProperty ;
+        owl:inverseOf :drunk_by ;
+        rdf:type owl:FunctionalProperty ,
+                 owl:InverseFunctionalProperty ;
+        rdfs:domain :Man ;
+        rdfs:range :Beverage .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/drunk_by
+:drunk_by rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :Beverage ;
+          rdfs:range :Man .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/has_color
+:has_color rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ,
+                    owl:InverseFunctionalProperty ;
+           rdfs:domain :House ;
+           rdfs:range :Color .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/home_of
+:home_of rdf:type owl:ObjectProperty ;
+         owl:inverseOf :lives_in ;
+         rdf:type owl:FunctionalProperty ,
+                  owl:InverseFunctionalProperty ;
+         rdfs:domain :House ;
+         rdfs:range :Man .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/left_of
+:left_of rdf:type owl:ObjectProperty ;
+         owl:inverseOf :right_of ;
+         rdf:type owl:FunctionalProperty ,
+                  owl:InverseFunctionalProperty ;
+         rdfs:domain :House ;
+         rdfs:range :House .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/lives_in
+:lives_in rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :Man ;
+          rdfs:range :House .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/owned_by
+:owned_by rdf:type owl:ObjectProperty ;
+          owl:inverseOf :owns ;
+          rdf:type owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :Pet ;
+          rdfs:range :Man .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/owns
+:owns rdf:type owl:ObjectProperty ,
+               owl:FunctionalProperty ,
+               owl:InverseFunctionalProperty ;
+      rdfs:domain :Man ;
+      rdfs:range :Pet .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/right_of
+:right_of rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ,
+                   owl:InverseFunctionalProperty ;
+          rdfs:domain :House ;
+          rdfs:range :House .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/smoked_by
+:smoked_by rdf:type owl:ObjectProperty ;
+           owl:inverseOf :smokes ;
+           rdf:type owl:FunctionalProperty ,
+                    owl:InverseFunctionalProperty ;
+           rdfs:domain :Cigarette ;
+           rdfs:range :Man .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/smokes
+:smokes rdf:type owl:ObjectProperty ,
+                 owl:FunctionalProperty ,
+                 owl:InverseFunctionalProperty ;
+        rdfs:domain :Man ;
+        rdfs:range :Cigarette .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Beverage
+:Beverage rdf:type owl:Class ;
+          owl:equivalentClass [ rdf:type owl:Class ;
+                                owl:oneOf ( :Coffee
+                                            :Milk
+                                            :Orange_Juice
+                                            :Tea
+                                            :Water
+                                          )
+                              ] ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :drunk_by ;
+                            owl:cardinality "1"^^xsd:nonNegativeInteger
+                          ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Cigarette
+:Cigarette rdf:type owl:Class ;
+           owl:equivalentClass [ rdf:type owl:Class ;
+                                 owl:oneOf ( :Chesterfields
+                                             :Kools
+                                             :Lucky_Strikes
+                                             :Old_Gold
+                                             :Parliaments
+                                           )
+                               ] ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty :smoked_by ;
+                             owl:cardinality "1"^^xsd:nonNegativeInteger
+                           ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Color
+:Color rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :Blue
+                                         :Green
+                                         :Ivory
+                                         :Red
+                                         :Yellow
+                                       )
+                           ] ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :color_of ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House
+:House rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :House_01
+                                         :House_02
+                                         :House_03
+                                         :House_04
+                                         :House_05
+                                       )
+                           ] ;
+       rdfs:subClassOf [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                owl:onProperty :has_color ;
+                                                owl:cardinality "1"^^xsd:nonNegativeInteger
+                                              ]
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :home_of ;
+                                                owl:cardinality "1"^^xsd:nonNegativeInteger
+                                              ]
+                                            ) ;
+                         rdf:type owl:Class
+                       ] ,
+                       [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                owl:onProperty :left_of ;
+                                                owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                              ]
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :right_of ;
+                                                owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                              ]
+                                            ) ;
+                         rdf:type owl:Class
+                       ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Man
+:Man rdf:type owl:Class ;
+     owl:equivalentClass [ rdf:type owl:Class ;
+                           owl:oneOf ( :Englishman
+                                       :Japanese
+                                       :Norwegian
+                                       :Spaniard
+                                       :Ukranian
+                                     )
+                         ] ;
+     rdfs:subClassOf [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                              owl:onProperty :drinks ;
+                                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                                            ]
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :lives_in ;
+                                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                                            ]
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :owns ;
+                                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                                            ]
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :smokes ;
+                                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                                            ]
+                                          ) ;
+                       rdf:type owl:Class
+                     ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Pet
+:Pet rdf:type owl:Class ;
+     owl:equivalentClass [ rdf:type owl:Class ;
+                           owl:oneOf ( :Dog
+                                       :Fox
+                                       :Horse
+                                       :Snail
+                                       :Zebra
+                                     )
+                         ] ;
+     rdfs:subClassOf [ rdf:type owl:Restriction ;
+                       owl:onProperty :owned_by ;
+                       owl:cardinality "1"^^xsd:nonNegativeInteger
+                     ] .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Blue
+:Blue rdf:type owl:NamedIndividual ,
+               :Color .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Chesterfields
+:Chesterfields rdf:type owl:NamedIndividual ,
+                        :Cigarette ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :smoked_by ;
+                          owl:someValuesFrom [ rdf:type owl:Class ;
+                                               owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :lives_in ;
+                                                               owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty :left_of ;
+                                                                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                         owl:onProperty :home_of ;
+                                                                                                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                              owl:onProperty :owns ;
+                                                                                                                              owl:hasValue :Fox
+                                                                                                                            ]
+                                                                                                       ]
+                                                                                  ]
+                                                             ]
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :lives_in ;
+                                                               owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty :right_of ;
+                                                                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                         owl:onProperty :home_of ;
+                                                                                                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                              owl:onProperty :owns ;
+                                                                                                                              owl:hasValue :Fox
+                                                                                                                            ]
+                                                                                                       ]
+                                                                                  ]
+                                                             ]
+                                                           )
+                                             ]
+                        ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Coffee
+:Coffee rdf:type owl:NamedIndividual ,
+                 :Beverage ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :drunk_by ;
+                   owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                        owl:onProperty :lives_in ;
+                                        owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :has_color ;
+                                                             owl:hasValue :Green
+                                                           ]
+                                      ]
+                 ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Dog
+:Dog rdf:type owl:NamedIndividual ,
+              :Pet .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Englishman
+:Englishman rdf:type owl:NamedIndividual ,
+                     :Man .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Fox
+:Fox rdf:type owl:NamedIndividual ,
+              :Pet .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Green
+:Green rdf:type owl:NamedIndividual ,
+                :Color ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :color_of ;
+                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                       owl:onProperty :right_of ;
+                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :has_color ;
+                                                            owl:hasValue :Ivory
+                                                          ]
+                                     ]
+                ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Horse
+:Horse rdf:type owl:NamedIndividual ,
+                :Pet .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House_01
+:House_01 rdf:type owl:NamedIndividual ,
+                   :House ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :left_of ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :House_02
+                                                   )
+                                       ]
+                   ] ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :right_of ;
+                     owl:maxCardinality "0"^^xsd:nonNegativeInteger
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House_02
+:House_02 rdf:type owl:NamedIndividual ,
+                   :House ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :left_of ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :House_03
+                                                   )
+                                       ]
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House_03
+:House_03 rdf:type owl:NamedIndividual ,
+                   :House ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :left_of ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :House_04
+                                                   )
+                                       ]
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House_04
+:House_04 rdf:type owl:NamedIndividual ,
+                   :House ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :left_of ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :House_05
+                                                   )
+                                       ]
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/House_05
+:House_05 rdf:type owl:NamedIndividual ,
+                   :House ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :right_of ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :House_04
+                                                   )
+                                       ]
+                   ] ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :left_of ;
+                     owl:maxCardinality "0"^^xsd:nonNegativeInteger
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Ivory
+:Ivory rdf:type owl:NamedIndividual ,
+                :Color .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Japanese
+:Japanese rdf:type owl:NamedIndividual ,
+                   :Man ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :smokes ;
+                     owl:hasValue :Parliaments
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Kools
+:Kools rdf:type owl:NamedIndividual ,
+                :Cigarette ,
+                [ rdf:type owl:Class ;
+                  owl:unionOf ( [ rdf:type owl:Restriction ;
+                                  owl:onProperty :smoked_by ;
+                                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                       owl:onProperty :lives_in ;
+                                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :left_of ;
+                                                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty :home_of ;
+                                                                                                 owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                      owl:onProperty :owns ;
+                                                                                                                      owl:hasValue :Horse
+                                                                                                                    ]
+                                                                                               ]
+                                                                          ]
+                                                     ]
+                                ]
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty :smoked_by ;
+                                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                       owl:onProperty :lives_in ;
+                                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :right_of ;
+                                                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty :home_of ;
+                                                                                                 owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                      owl:onProperty :owns ;
+                                                                                                                      owl:hasValue :Horse
+                                                                                                                    ]
+                                                                                               ]
+                                                                          ]
+                                                     ]
+                                ]
+                              )
+                ] ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :smoked_by ;
+                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                       owl:onProperty :lives_in ;
+                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :has_color ;
+                                                            owl:hasValue :Yellow
+                                                          ]
+                                     ]
+                ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Lucky_Strikes
+:Lucky_Strikes rdf:type owl:NamedIndividual ,
+                        :Cigarette ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :smoked_by ;
+                          owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                               owl:onProperty :drinks ;
+                                               owl:hasValue :Orange_Juice
+                                             ]
+                        ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Milk
+:Milk rdf:type owl:NamedIndividual ,
+               :Beverage ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :drunk_by ;
+                 owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                      owl:onProperty :lives_in ;
+                                      owl:hasValue :House_03
+                                    ]
+               ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Norwegian
+:Norwegian rdf:type owl:NamedIndividual ,
+                    :Man ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :lives_in ;
+                      owl:someValuesFrom [ rdf:type owl:Class ;
+                                           owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :left_of ;
+                                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :has_color ;
+                                                                                owl:hasValue :Blue
+                                                                              ]
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :right_of ;
+                                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :has_color ;
+                                                                                owl:hasValue :Blue
+                                                                              ]
+                                                         ]
+                                                       )
+                                         ]
+                    ] ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :lives_in ;
+                      owl:hasValue :House_01
+                    ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Old_Gold
+:Old_Gold rdf:type owl:NamedIndividual ,
+                   :Cigarette ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :smoked_by ;
+                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                          owl:onProperty :owns ;
+                                          owl:hasValue :Snail
+                                        ]
+                   ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Orange_Juice
+:Orange_Juice rdf:type owl:NamedIndividual ,
+                       :Beverage .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Parliaments
+:Parliaments rdf:type owl:NamedIndividual ,
+                      :Cigarette .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Red
+:Red rdf:type owl:NamedIndividual ,
+              :Color ,
+              [ rdf:type owl:Restriction ;
+                owl:onProperty :color_of ;
+                owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                     owl:onProperty :home_of ;
+                                     owl:hasValue :Englishman
+                                   ]
+              ] .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Snail
+:Snail rdf:type owl:NamedIndividual ,
+                :Pet .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Spaniard
+:Spaniard rdf:type owl:NamedIndividual ,
+                   :Man ;
+          :owns :Dog .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Tea
+:Tea rdf:type owl:NamedIndividual ,
+              :Beverage .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Ukranian
+:Ukranian rdf:type owl:NamedIndividual ,
+                   :Man ;
+          :drinks :Tea .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Water
+:Water rdf:type owl:NamedIndividual ,
+                :Beverage .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Yellow
+:Yellow rdf:type owl:NamedIndividual ,
+                 :Color .
+
+
+###  http://www.semanticweb.org/calle/ontologies/2026/11/untitled-ontology-7/Zebra
+:Zebra rdf:type owl:NamedIndividual ,
+                :Pet .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Blue
+                        :Green
+                        :Ivory
+                        :Red
+                        :Yellow
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Chesterfields
+                        :Kools
+                        :Lucky_Strikes
+                        :Old_Gold
+                        :Parliaments
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Coffee
+                        :Milk
+                        :Orange_Juice
+                        :Tea
+                        :Water
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Dog
+                        :Fox
+                        :Horse
+                        :Snail
+                        :Zebra
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Englishman
+                        :Japanese
+                        :Norwegian
+                        :Spaniard
+                        :Ukranian
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :House_01
+                        :House_02
+                        :House_03
+                        :House_04
+                        :House_05
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
